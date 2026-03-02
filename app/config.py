@@ -1,5 +1,20 @@
+import os
+
 from pydantic_settings import BaseSettings
 from pathlib import Path
+
+
+def _load_streamlit_secrets():
+    try:
+        import streamlit as st
+        for key, value in st.secrets.items():
+            if isinstance(value, str) and key not in os.environ:
+                os.environ[key] = value
+    except Exception:
+        pass
+
+
+_load_streamlit_secrets()
 
 
 class Settings(BaseSettings):
