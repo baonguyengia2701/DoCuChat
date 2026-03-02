@@ -74,7 +74,10 @@ def upload_file(file):
             files={"file": (file.name, file.getvalue(), file.type)},
             timeout=120,
         )
-        return resp.json()
+        data = resp.json()
+        if resp.status_code != 200:
+            return {"error": data.get("detail", f"Upload failed (status {resp.status_code})")}
+        return data
     except Exception as e:
         return {"error": str(e)}
 
@@ -86,7 +89,12 @@ def ask_question(question: str, session_id: str):
             json={"question": question, "session_id": session_id},
             timeout=120,
         )
-        return resp.json()
+        data = resp.json()
+        if resp.status_code != 200:
+            return {"error": data.get("detail", f"API error (status {resp.status_code})")}
+        if "answer" not in data:
+            return {"error": f"Unexpected response format: {data}"}
+        return data
     except Exception as e:
         return {"error": str(e)}
 

@@ -28,7 +28,7 @@ Built with **LangChain**, **Google Gemini**, **HuggingFace Embeddings**, **Chrom
    ▼                  ▼                  ▼
 ┌────────┐    ┌──────────────┐    ┌─────────────┐
 │Document│    │  HuggingFace │    │Google Gemini │
-│ Loader │    │  Embeddings  │    │  (2.0-flash) │
+│ Loader │    │  Embeddings  │    │  (2.5-flash) │
 │(LangCh)│    │(sentence-tr) │    │              │
 └───┬────┘    └──────┬───────┘    └──────┬───────┘
     │                │                   │
@@ -68,7 +68,7 @@ Built with **LangChain**, **Google Gemini**, **HuggingFace Embeddings**, **Chrom
 | Component        | Technology                                    |
 |------------------|-----------------------------------------------|
 | Language         | Python 3.11+                                  |
-| LLM              | Google Gemini 2.0 Flash (via LangChain)      |
+| LLM              | Google Gemini 2.5 Flash (via LangChain)      |
 | Embeddings       | HuggingFace sentence-transformers             |
 | Vector Store     | ChromaDB                                      |
 | Orchestration    | LangChain                                     |
@@ -288,7 +288,7 @@ All settings can be configured via environment variables or the `.env` file:
 |---------------------|--------------------------------------------|--------------------------------------|
 | `GOOGLE_API_KEY`    | —                                          | Your Google AI API key (required)    |
 | `EMBEDDING_MODEL`   | `sentence-transformers/all-MiniLM-L6-v2`   | HuggingFace embedding model          |
-| `LLM_MODEL`         | `gemini-2.0-flash`                         | Google Gemini chat model             |
+| `LLM_MODEL`         | `gemini-2.5-flash`                         | Google Gemini chat model             |
 | `CHROMA_PERSIST_DIR`| `./data/chroma_db`                         | ChromaDB storage directory           |
 | `UPLOAD_DIR`        | `./data/uploads`                           | Uploaded files directory             |
 | `CHUNK_SIZE`        | `1000`                                     | Text chunk size (characters)         |

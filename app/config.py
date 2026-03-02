@@ -5,7 +5,7 @@ from pathlib import Path
 class Settings(BaseSettings):
     google_api_key: str = ""
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    llm_model: str = "gemini-2.0-flash"
+    llm_model: str = "gemini-2.5-flash"
     chroma_persist_dir: str = "./data/chroma_db"
     upload_dir: str = "./data/uploads"
     chunk_size: int = 1000

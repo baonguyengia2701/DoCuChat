@@ -1,10 +1,10 @@
 from collections.abc import AsyncIterator
 
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain.chains import ConversationalRetrievalChain
-from langchain.memory import ConversationBufferWindowMemory
-from langchain.prompts import PromptTemplate
-from langchain.callbacks import AsyncIteratorCallbackHandler
+from langchain_classic.chains import ConversationalRetrievalChain
+from langchain_classic.memory import ConversationBufferWindowMemory
+from langchain_core.prompts import PromptTemplate
+from langchain_classic.callbacks import AsyncIteratorCallbackHandler
 
 from app.config import settings
 from app.core.vector_store import get_vector_store
@@ -116,8 +116,10 @@ def ask(question: str, session_id: str = "default") -> dict:
             "page": doc.metadata.get("page", "N/A"),
         })
 
+    answer = result.get("answer") or result.get("result") or str(result)
+
     return {
-        "answer": result["answer"],
+        "answer": answer,
         "sources": sources,
         "session_id": session_id,
     }
